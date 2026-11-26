@@ -1,3 +1,10 @@
+"""Patient logic for ClinicFlow no input() or print() here, only logic."""
+class PatientNotFoundError(Exception):
+    """Raised when a patient ID doesnt exits. """
+
+
+
+
 def parse_age(raw: str) -> int:
     """Turn user input into an age. Raie ValueError if invlaid"""
 
@@ -24,3 +31,17 @@ def add_patient(patients: dict, patient_id: str, name: str, age: int) -> dict:
 
     patients[patient_id] = {"name": name.strip(), "age": age}
     return patients
+
+def list_patients(patients: dict) -> list[str]:
+    """Return formatted strings like 'S1: John (34)' , or [] if empty. """
+    return [
+        f"{patient_id}: {info['name']} ({info['age']})"
+        for patient_id, info in patients.items()
+    ]
+
+def find_patient(patients: dict, patient_id: str) -> dict:
+    """Return the details dict for patient_id, or raies keyError if missing."""
+    if patient_id not in patients:
+        raise KeyError(f"Patient {patient_id} not found")
+
+    return patients[patient_id]

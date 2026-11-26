@@ -1,5 +1,5 @@
 import pytest
-from clinicflow.patients import add_patient, parse_age
+from clinicflow.patients import add_patient, parse_age, list_patients, find_patient
 
 
 @pytest.mark.parametrize("raw, expected", [
@@ -43,3 +43,24 @@ def test_add_patient_empty_name():
 def test_add_patient_strips_name():
     patients = add_patient({}, "P3", " Matt ", 39)
     assert patients["P3"]["name"] == "Matt"
+
+
+def test_list_patients_with_entries():
+    records = {
+        "S1" : {"name": "John", "age": 34},
+        "S2" : {"name": "Ruhi", "age": 24},
+
+    }
+    assert list_patients(records) == ["S1: John (34)", "S2: Ruhi (24)"]
+
+def test_list_patients_empty():
+    assert list_patients({})== []
+
+def test_find_patient_missing_id_raises():
+    records = {"S1": {"name": "John", "age": 34}}
+    with pytest.raises(KeyError, match="Patient S9 not found"):
+        find_patient(records, "S9")
+
+def test_find_patient_exitsting_id():
+    records = {"S2": {"name": "Ruhi", "age": 24}}
+    assert find_patient(records, "S2") == {"name": "Ruhi", "age": 24}
