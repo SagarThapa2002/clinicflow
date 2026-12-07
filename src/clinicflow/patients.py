@@ -42,6 +42,6 @@ def list_patients(patients: dict) -> list[str]:
 def find_patient(patients: dict, patient_id: str) -> dict:
     """Return the details dict for patient_id, or raies keyError if missing."""
     if patient_id not in patients:
-        raise KeyError(f"Patient {patient_id} not found")
+        raise PatientNotFoundError(f"Patient {patient_id} not found")
 
     return patients[patient_id]
