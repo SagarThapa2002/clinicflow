@@ -1,3 +1,7 @@
+from pathlib import Path
+from clinicflow.storage import load_patients, save_patients
+DATA_FILE = Path("patients.json")
+
 from clinicflow.patients import (
     PatientNotFoundError,
     add_patient,
@@ -14,8 +18,13 @@ MENU = """
 4) Quit
 """
 
-def main() -> None:
-    patients: dict = {}
+def main(data_file: Path = DATA_FILE) -> None:
+    try:
+        patients = load_patients(data_file)
+    except ValueError as exc:
+        print (f"Error : {exc}")
+        return
+                                  
     print("ClinicFlow is running")
 
     while True:
@@ -29,6 +38,7 @@ def main() -> None:
             try:
                 age = parse_age(raw_age)
                 add_patient(patients, patient_id, name, age)
+                save_patients(data_file, patients)
                 print(f"Added {patient_id}")
             except ValueError as e:
                 print(f"Error: {e}")
