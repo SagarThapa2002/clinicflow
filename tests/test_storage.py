@@ -1,9 +1,9 @@
 import pytest
-from clinicflow.storage import save_patients, load_patients
+from clinicflow.storage import save_patients, load_patients, export_patients_csv
 
 def test_save_then_load_roundtrip(tmp_path):
     path = tmp_path / "patients.json"
-    patients = {"S1": {"name": "Jhon", "age": 34}}
+    patients = {"S1": {"name": "John", "age": 34}}
 
     save_patients(path, patients)
     loaded = load_patients(path)
@@ -21,3 +21,18 @@ def test_load_corrupt_file_raises(tmp_path):
 
     with pytest.raises(ValueError, match="corrupt"):
         load_patients(path)
+
+def test_export_patients_csv(tmp_path):
+    path = tmp_path / "patients.csv"
+    patients = {"S1": {"name": "John", "age": 34},
+                "S2": {"name": "Mike", "age": 24}
+                }
+
+    export_patients_csv(path, patients)
+    text = path.read_text()
+
+    assert "patient_id,name,age" in text
+    assert "S1,John,34" in text
+    assert "S2,Mike,24" in text
+
+

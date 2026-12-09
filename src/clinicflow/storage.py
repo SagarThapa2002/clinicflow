@@ -1,3 +1,4 @@
+import csv
 import json
 from pathlib import Path
 
@@ -19,3 +20,10 @@ def load_patients(path: Path) -> dict:
             return json.load(f)
     except json.JSONDecodeError as exc:
         raise ValueError("Data file is corrupt") from exc
+
+def export_patients_csv(path: Path, patients: dict) -> None:
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["patient_id", "name", "age"])
+        for patient_id, info in patients.items():
+            writer.writerow([patient_id, info["name"], info["age"]])
