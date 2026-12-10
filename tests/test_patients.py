@@ -1,6 +1,6 @@
 import pytest
 from clinicflow.patients import add_patient, parse_age, list_patients, find_patient, PatientNotFoundError
-
+from clinicflow.models import Patient
 
 @pytest.mark.parametrize("raw, expected", [
     ("25", 25),
@@ -26,13 +26,13 @@ def test_parse_age_out_of_range(raw):
 def test_add_patient_success():
     patients ={}
     result = add_patient(patients, "A1", "Josh", 29)
-    assert result == {"A1": {"name": "Josh", "age": 29}}
+    assert result == {"A1": Patient("A1", "Josh", 29)}
     assert result is patients
 
 
 def test_add_patient_duplicate_id():
     patients = {"A1": {"name": "Josh", "age": 29}}
-    with pytest.raises(ValueError, match="already exits"):
+    with pytest.raises(ValueError, match="Patient ID A1 already exists."):
         add_patient(patients, "A1", "Max", 38)
 
 def test_add_patient_empty_name():
@@ -42,13 +42,13 @@ def test_add_patient_empty_name():
 
 def test_add_patient_strips_name():
     patients = add_patient({}, "P3", " Matt ", 39)
-    assert patients["P3"]["name"] == "Matt"
+    assert patients["P3"].name == "Matt"
 
 
 def test_list_patients_with_entries():
     records = {
-        "S1" : {"name": "John", "age": 34},
-        "S2" : {"name": "Ruhi", "age": 24},
+        "S1" : Patient("S1", "John", 34),
+        "S2" : Patient("S2", "Ruhi", 24),
 
     }
     assert list_patients(records) == ["S1: John (34)", "S2: Ruhi (24)"]
