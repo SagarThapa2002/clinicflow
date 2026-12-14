@@ -1,9 +1,10 @@
 import pytest
 from clinicflow.storage import save_patients, load_patients, export_patients_csv
+from clinicflow.models import Patient
 
 def test_save_then_load_roundtrip(tmp_path):
     path = tmp_path / "patients.json"
-    patients = {"S1": {"name": "John", "age": 34}}
+    patients = {"S1": Patient("S1", "John", 34)}
 
     save_patients(path, patients)
     loaded = load_patients(path)
@@ -24,8 +25,8 @@ def test_load_corrupt_file_raises(tmp_path):
 
 def test_export_patients_csv(tmp_path):
     path = tmp_path / "patients.csv"
-    patients = {"S1": {"name": "John", "age": 34},
-                "S2": {"name": "Mike", "age": 24}
+    patients = {"S1": Patient("S1", "John", 34),
+                "S2": Patient("S2", "Mike", 24),
                 }
 
     export_patients_csv(path, patients)

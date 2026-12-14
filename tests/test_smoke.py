@@ -17,8 +17,8 @@ def test_added_patient_is_saved(monkeypatch, tmp_path):
 
     loaded = load_patients(data_file)
     assert "S1" in loaded
-    assert loaded["S1"]["name"] == "John"
-    assert loaded["S1"]["age"] == 34
+    assert loaded["S1"].name == "John"
+    assert loaded["S1"].age == 34
 
 def test_find_missing_patient_does_not_crash(monkeypatch, capsys, tmp_path):
     answers = iter(["3", "S99", "4"])
