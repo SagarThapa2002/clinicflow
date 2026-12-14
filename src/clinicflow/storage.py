@@ -15,11 +15,15 @@ def load_patients(path: Path) -> dict:
     try:
         with open(path, "r", encoding="utf-8") as f:
             raw = json.load(f)
+        
     except json.JSONDecodeError as exc:
         raise ValueError("Data file is corrupt") from exc
 
-    return {pid: Patient.from_dict(d) for pid, d in raw.items()}
-
+    try:
+        return {pid: Patient.from_dict(d) for pid, d in raw.items()}
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError("Data file is corrupt") from exc
+    
 def export_patients_csv(path: Path, patients: dict) -> None:
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)

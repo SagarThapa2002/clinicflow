@@ -36,4 +36,10 @@ def test_export_patients_csv(tmp_path):
     assert "S1,John,34" in text
     assert "S2,Mike,24" in text
 
+def test_load_old_format_raises(tmp_path):
+    path = tmp_path / "old.json"
+    path.write_text('{"S1": {"name": "John", "age": 34}}')
+
+    with pytest.raises(ValueError, match="corrupt"):
+        load_patients(path)
 
