@@ -1,5 +1,5 @@
 from pathlib import Path
-from clinicflow.storage import load_patients, save_patients
+from clinicflow.storage_backends import Storage, JsonStorage
 DATA_FILE = Path("patients.json")
 
 from clinicflow.patients import (
@@ -18,17 +18,17 @@ MENU = """
 4) Quit
 """
 
-def main(data_file: Path = DATA_FILE) -> None:
+def main(storage: Storage) -> None:
     try:
-        patients = load_patients(data_file)
+        patients = storage.load()
     except ValueError as exc:
-        print (f"Error : {exc}")
+        print (f"Error: {exc}")
         return
                                   
     print("ClinicFlow is running")
 
     while True:
-        print (MENU)
+        print(MENU)
         choice = input("Choose 1-4: ").strip()
 
         if choice == "1":
@@ -38,7 +38,7 @@ def main(data_file: Path = DATA_FILE) -> None:
             try:
                 age = parse_age(raw_age)
                 add_patient(patients, patient_id, name, age)
-                save_patients(data_file, patients)
+                storage.save(patients)
                 print(f"Added {patient_id}")
             except ValueError as e:
                 print(f"Error: {e}")
@@ -54,8 +54,8 @@ def main(data_file: Path = DATA_FILE) -> None:
         elif choice == "3":
             patient_id = input("Patient ID: ").strip()
             try:
-                info = find_patient(patients, patient_id)
-                print(f"{info['name']} ({info['age']})")
+                p = find_patient(patients, patient_id)
+                print(f"{p.name} ({p.age})")
             except PatientNotFoundError as e:
                 print(f"Error: {e}")
 
@@ -69,4 +69,4 @@ def main(data_file: Path = DATA_FILE) -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(JsonStorage(DATA_FILE))
