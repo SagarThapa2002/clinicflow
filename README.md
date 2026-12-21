@@ -10,6 +10,7 @@ PYTHONPATH=src python -m clinicflow.main
 PYTHONPATH=src pytest -v
 ```
 
+### Running the tests / ./run_tests.sh .
 
 
 

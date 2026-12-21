@@ -22,18 +22,18 @@ def parse_age(raw: str) -> int:
     return age
 
 
-def add_patient(patients: dict, patient_id: str, name: str, age: int) -> Patient:
+def add_patient(patients: dict[str, Patient], patient_id: str, name: str, age: int) -> dict[str, Patient]:
     if patient_id in patients:
         raise ValueError(f"Patient ID {patient_id} already exists.")
     patients[patient_id] = Patient(patient_id, name, age)
     return patients
 
 
-def list_patients(patients: dict) -> list[str]:
+def list_patients(patients: dict[str, Patient]) -> list[str]:
     return [f"{pid}: {p.name} ({p.age})" for pid, p in patients.items()]
 
 
-def find_patient(patients: dict, patient_id: str) -> dict:
+def find_patient(patients: dict[str, Patient], patient_id: str) -> Patient:
     """Return the details dict for patient_id, or raies keyError if missing."""
     if patient_id not in patients:
         raise PatientNotFoundError(f"Patient {patient_id} not found")
