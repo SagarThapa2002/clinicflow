@@ -1,7 +1,6 @@
 import pytest
 
-from clinicflow.models import Patient
-from clinicflow.storage_backends import Storage, JsonStorage, InMemoryStorage
+from clinicflow.storage_backends import InMemoryStorage, JsonStorage, Storage
 
 
 def test_cannot_create_abstract_storage():
@@ -23,6 +22,5 @@ def test_in_memory_storage_roundtrip(memory_storage, sample_patients):
     assert loaded == sample_patients
 
 
-def test_in_memory_storage_starts_empty():
-    storage = InMemoryStorage()
-    assert storage.load() == {}
+def test_in_memory_storage_starts_empty(memory_storage):
+    assert memory_storage.load() == {}

@@ -1,12 +1,13 @@
 import pytest
-from clinicflow.patients import (
-    add_patient,
-    parse_age,
-    list_patients,
-    find_patient,
-    PatientNotFoundError,
-)
+
 from clinicflow.models import Patient
+from clinicflow.patients import (
+    PatientNotFoundError,
+    add_patient,
+    find_patient,
+    list_patients,
+    parse_age,
+)
 
 
 @pytest.mark.parametrize(

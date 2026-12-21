@@ -1,6 +1,7 @@
 import logging
 from pathlib import Path
-from clinicflow.storage_backends import Storage, JsonStorage
+
+from clinicflow.storage_backends import JsonStorage, Storage
 
 DATA_FILE = Path("patients.json")
 

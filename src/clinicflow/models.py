@@ -18,7 +18,7 @@ class Patient:
             f"Patient(id={self.patient_id!r}, name={self.name!r}, age={self.age})"
         )"""
 
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 
 
 @dataclass
