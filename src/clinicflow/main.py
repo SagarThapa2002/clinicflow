@@ -1,6 +1,7 @@
 import logging
 from pathlib import Path
 from clinicflow.storage_backends import Storage, JsonStorage
+
 DATA_FILE = Path("patients.json")
 
 from clinicflow.patients import (
@@ -20,15 +21,16 @@ MENU = """
 4) Quit
 """
 
+
 def main(storage: Storage) -> None:
     try:
         patients = storage.load()
     except ValueError as exc:
         logger.error("Could not load patient data: %s", exc)
-        print (f"Error: {exc}")
+        print(f"Error: {exc}")
         return
-    
-    logger.info("ClinicFlow started with %d patients", len(patients))                 
+
+    logger.info("ClinicFlow started with %d patients", len(patients))
     print("ClinicFlow is running")
 
     while True:
@@ -73,7 +75,6 @@ def main(storage: Storage) -> None:
 
         else:
             print("please choose 1, 2, 3 or 4")
-
 
 
 if __name__ == "__main__":
