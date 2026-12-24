@@ -40,3 +40,8 @@ class Patient:
     @classmethod
     def from_dict(cls, data: dict) -> "Patient":
         return cls(data["patient_id"], data["name"], data["age"])
+
+
+    @property
+    def is_adult(self) -> bool:
+        return self.age >= 18

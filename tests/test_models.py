@@ -60,3 +60,9 @@ def test_dict_roundtrip():
     rebuilt = Patient.from_dict(data)
 
     assert rebuilt == original
+
+@pytest.mark.parametrize("age, expected", [(17, False), (18, True), (60, True)])
+def test_is_adult(age, expected):
+    p = Patient("S1", "John", age)
+
+    assert p.is_adult == expected
