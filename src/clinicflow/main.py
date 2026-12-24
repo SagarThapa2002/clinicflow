@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 
 from clinicflow.storage_backends import JsonStorage, Storage
+from clinicflow.utils import timer
 
 
 from clinicflow.patients import (
@@ -15,6 +16,7 @@ from clinicflow.patients import (
 
 DATA_FILE = Path("patients.json")
 logger = logging.getLogger(__name__)
+
 
 MENU = """
 1) ADD patient
@@ -46,7 +48,8 @@ def main(storage: Storage) -> None:
             try:
                 age = parse_age(raw_age)
                 add_patient(patients, patient_id, name, age)
-                storage.save(patients)
+                with timer("save patients"):
+                    storage.save(patients)
                 logger.info("Patient %s added", patient_id)
                 print(f"Added {patient_id}")
 
@@ -114,7 +117,8 @@ def run_command(args: argparse.Namespace, storage: Storage) -> None:
     elif args.command == "add":
         try:
             add_patient(patients, args.patient_id, args.name, args.age)
-            storage.save(patients)
+            with timer("save patients"):
+                storage.save(patients)
             logger.info("Patient %s added", args.patient_id)
             print(f"Added {args.patient_id}")
         except ValueError as e:
