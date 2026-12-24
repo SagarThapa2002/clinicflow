@@ -2,6 +2,7 @@
 
 from clinicflow.models import Patient
 from collections.abc import Iterator
+from clinicflow.utils import log_calls
 
 class PatientNotFoundError(Exception):
     """Raised when a patient ID doesnt exits."""
@@ -21,7 +22,7 @@ def parse_age(raw: str) -> int:
 
     return age
 
-
+@log_calls
 def add_patient(patients: dict[str, Patient], patient_id: str, name: str, age: int) -> dict[str, Patient]:
     if patient_id in patients:
         raise ValueError(f"Patient ID {patient_id} already exists.")
