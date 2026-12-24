@@ -7,6 +7,7 @@ from clinicflow.patients import (
     find_patient,
     list_patients,
     parse_age,
+    iter_adults
 )
 
 
@@ -78,3 +79,16 @@ def test_find_patient_missing_id_raises():
 def test_find_patient_exitsting_id():
     records = {"S2": {"name": "Ruhi", "age": 24}}
     assert find_patient(records, "S2") == {"name": "Ruhi", "age": 24}
+
+
+def test_iter_adults():
+    patients = {
+        "A1" : Patient("A1", "kid", 12),
+        "A2" : Patient("A2", "Adult", 24),
+
+    }
+
+    adults = list(iter_adults(patients))
+
+    assert len(adults) == 1
+    assert adults[0].name == "Adult"

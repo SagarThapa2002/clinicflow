@@ -1,4 +1,4 @@
-from clinicflow.main import main
+from clinicflow.main import main, build_parser, run_command
 from clinicflow.models import Patient
 from clinicflow.storage_backends import InMemoryStorage
 
@@ -40,3 +40,15 @@ def test_find_existing_patient(monkeypatch, capsys, memory_storage, sample_patie
     out = capsys.readouterr().out
 
     assert "John (34)" in out
+
+
+def test_cli_add_then_list(memory_storage, capsys):
+    parser = build_parser()
+
+    run_command(parser.parse_args(["add", "S3", "Zoe", "43"]), memory_storage)
+    run_command(parser.parse_args(["list"]), memory_storage)
+
+    out = capsys.readouterr().out
+    assert "Added S3" in out
+    assert "S3: Zoe (43)" in out
+    

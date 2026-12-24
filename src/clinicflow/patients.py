@@ -1,7 +1,8 @@
 """Patient logic for ClinicFlow no input() or print() here, only logic."""
 
 from clinicflow.models import Patient
-
+from collections.abc import Iterator
+from clinicflow.utils import log_calls
 
 class PatientNotFoundError(Exception):
     """Raised when a patient ID doesnt exits."""
@@ -21,7 +22,7 @@ def parse_age(raw: str) -> int:
 
     return age
 
-
+@log_calls
 def add_patient(patients: dict[str, Patient], patient_id: str, name: str, age: int) -> dict[str, Patient]:
     if patient_id in patients:
         raise ValueError(f"Patient ID {patient_id} already exists.")
@@ -39,3 +40,9 @@ def find_patient(patients: dict[str, Patient], patient_id: str) -> Patient:
         raise PatientNotFoundError(f"Patient {patient_id} not found")
 
     return patients[patient_id]
+
+def iter_adults(patients: dict[str, Patient]) -> Iterator[Patient]:
+    """yeild adult patients one at a time. """
+    for p in patients.values():
+        if p.is_adult:
+            yield p
