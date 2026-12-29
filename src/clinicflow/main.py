@@ -1,8 +1,9 @@
 import logging
 from pathlib import Path
 import argparse
+import os
 
-from clinicflow.storage_backends import JsonStorage, Storage
+from clinicflow.storage_backends import JsonStorage, Storage, SqliteStorage
 from clinicflow.utils import timer
 
 
@@ -15,6 +16,7 @@ from clinicflow.patients import (
 )
 
 DATA_FILE = Path("patients.json")
+SQLITE_FILE = Path("patients.db")
 logger = logging.getLogger(__name__)
 
 
@@ -133,14 +135,23 @@ def run_command(args: argparse.Namespace, storage: Storage) -> None:
             logger.info("Patient %s not found", args.patient_id)
             print(f"Error: {e}")
 
+def make_storage() -> Storage:
 
+    backend = os.environ.get("CLINICFLOW_STORAGE", "json")
+    if backend == "sqlite":
+        return SqliteStorage(SQLITE_FILE)
+    if backend == "json":
+        return JsonStorage(DATA_FILE)
+    raise ValueError(f"Unknown storage backend: {backend!r}")
+
+    
 if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
     args = build_parser().parse_args()
-    storage = JsonStorage(DATA_FILE)
+    storage = make_storage()
     if args.command is None:
         main(storage)
     else:
