@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse
 import os
 
-from clinicflow.storage_backends import JsonStorage, Storage, SqliteStorage
+from clinicflow.storage_backends import JsonStorage, Storage, SqliteStorage, PostgresStorage
 from clinicflow.utils import timer
 
 
@@ -140,6 +140,13 @@ def make_storage() -> Storage:
     backend = os.environ.get("CLINICFLOW_STORAGE", "json")
     if backend == "sqlite":
         return SqliteStorage(SQLITE_FILE)
+    if backend == "postgres":
+        database_url = os.getenv(
+            "DATABASE_URL",
+            "postgresql+psycopg://localhost/clinicflow",
+        )
+        return PostgresStorage(database_url)
+        
     if backend == "json":
         return JsonStorage(DATA_FILE)
     raise ValueError(f"Unknown storage backend: {backend!r}")

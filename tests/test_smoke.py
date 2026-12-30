@@ -1,7 +1,7 @@
 import pytest
 from clinicflow.main import main, build_parser, run_command, make_storage
 from clinicflow.models import Patient
-from clinicflow.storage_backends import InMemoryStorage, JsonStorage, SqliteStorage
+from clinicflow.storage_backends import InMemoryStorage, JsonStorage, SqliteStorage, PostgresStorage
 
 
 def test_main_runs_and_quits(monkeypatch, capsys, tmp_path):
@@ -71,3 +71,11 @@ def test_make_storage_rejects_unknown(monkeypatch):
 
     with pytest.raises(ValueError, match="Unknown storage backend"):
         make_storage()
+
+def test_make_storage_picks_postgres(monkeypatch):
+    test_url = "postgresql+psycopg://localhost/clinicflow_test"
+    monkeypatch.setenv("CLINICFLOW_STORAGE", "postgres")
+    monkeypatch.setenv("DATABASE_URL", test_url)
+
+    storage = make_storage()
+    assert isinstance(storage, PostgresStorage)
